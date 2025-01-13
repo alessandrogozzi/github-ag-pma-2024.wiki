@@ -8,4 +8,9 @@ Layout využívá ConstraintLayout pro přesné umístění všech prvků. V lay
 
 ## Hlavní aktivita (MainActivity)
 
-Hlavní aktivita obsahuje logiku pro přidávání a manipulaci s ozdobami. Když uživatel klikne na tlačítko, vytvoří se nový obrázek ozdoby, který se náhodně umístí na stromek. Každé tlačítko má svůj posluchač událostí (setOnClickListener), který zajišťuje vytvoření odpovídající ozdoby a předá obrázek. Tlačítka jsou nastavená pomocí listeneru addOnGlobalLayoutListener, který po vykreslení layoutu zjistí jeho velikost a aktivuje funkci setupButtons(), která nastaví tlačítka a volá jejich příslušné listenery. Jednotlivé listenery pro tlačítko volají funkci addOzdoba, která nastaví velikost přidané ozdoby na 150x150 pixelů, umístí obrázek náhodně do layoutu a přidá k němu posluchač dotyků (OnTouchListener), aby se dal přetahovat. Přidané ozdoby jsou interaktivní – lze je dotykem uchopit a přesouvat na libovolné místo na obrazovce. Tato funkcionalita je implementována pomocí posluchače dotykových událostí (OnTouchListener), který sleduje pohyb prstu po obrazovce (ACTION_DOWN) a aktualizuje polohu ozdoby v reálném čase (ACTION_MOVE).
+Hlavní aktivita obsahuje logiku pro přidávání a manipulaci s ozdobami. Když uživatel klikne na tlačítko, vytvoří se nový obrázek ozdoby, který se náhodně umístí na stromek. 
+
+* Před spuštěním hlavní funkce aplikace je zajištěno, že layout byl již vykreslen, aby bylo možné správně určit jeho rozměry. Tato kontrola je prováděna pomocí addOnGlobalLayoutListener.
+* addOnGlobalLAyoutListener aktivuje funkci setupButtons(), která nastaví tlačítka a volá jejich příslušné setOnClickListenery. Ke každému tlačítku je přiřazen obrázek pomocí funkce addOzdobra().
+* Funkce addOzdoba() vykreslí příslušné ozdoby, nastaví jim velikost 150x150 pixelů, umístí je na náhodnou pozici v layoutu a přidá posluchač OnTouchListener, který umožňujě přetahování.
+* setOntouchListener volá DragTouchListener(), která sleduje dotykové události uživatele. Při uchopení ozdoby (ACTION_DOWN) se zaznamená počáteční pozice, a při pohybu prstu po obrazovce (ACTION_MOVE) se aktualizuje pozice ozdoby v reálném čase.
